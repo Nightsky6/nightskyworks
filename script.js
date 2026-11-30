@@ -1,103 +1,99 @@
-// 별 생성
-function createStars() {
-    const starsContainer = document.getElementById('stars');
-    const numberOfStars = 100;
+// =========================================================
+// Nightsky Works — 메인 페이지 스크립트
+// =========================================================
 
-    for (let i = 0; i < numberOfStars; i++) {
+// 별 생성 (히어로 영역에만, 적고 은은하게)
+function createStars() {
+    const container = document.getElementById('stars');
+    if (!container) return;
+
+    const count = window.innerWidth < 640 ? 40 : 80;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
         const star = document.createElement('div');
+        const size = Math.random() < 0.85 ? 1 : 2;
         star.className = 'star';
         star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
-        star.style.animationDelay = Math.random() * 3 + 's';
-        starsContainer.appendChild(star);
+        star.style.top = Math.random() * 85 + '%';
+        star.style.width = star.style.height = size + 'px';
+        star.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+        star.style.animationDuration = (4 + Math.random() * 4).toFixed(2) + 's';
+        fragment.appendChild(star);
     }
+    container.appendChild(fragment);
 }
 
-// 스크롤 애니메이션
-function handleScroll() {
+// 스크롤 등장 애니메이션
+function initReveal() {
     const elements = document.querySelectorAll('.fade-in');
-    
-    elements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < window.innerHeight - elementVisible) {
-            element.classList.add('visible');
-        }
-    });
-}
 
-// 부드러운 스크롤
-function smoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
             }
         });
-    });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.05 });
+
+    elements.forEach(el => observer.observe(el));
 }
 
-// 헤더 스크롤 효과
-function handleHeaderScroll() {
-    const header = document.querySelector('header');
-    
-    if (window.scrollY > 100) {
-        header.style.background = 'rgba(12, 20, 69, 0.98)';
-    } else {
-        header.style.background = 'rgba(12, 20, 69, 0.95)';
-    }
+// 헤더: 스크롤하면 배경 표시
+function initHeader() {
+    const header = document.getElementById('header');
+    if (!header) return;
+
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
 }
 
-// 반응형 달 크기 조정
-function adjustMoonSize() {
-    const moon = document.querySelector('.moon');
-    if (moon) {
-        if (window.innerWidth < 768) {
-            moon.style.width = '60px';
-            moon.style.height = '60px';
-            moon.style.top = '8%';
-            moon.style.right = '10%';
+// 언어 전환 (선택한 언어는 다음 방문에도 유지)
+let currentLang = 'ko';
+
+function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    const btn = document.getElementById('langBtn');
+    if (btn) btn.textContent = lang === 'ko' ? 'EN' : '한국어';
+
+    document.querySelectorAll('[data-ko]').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (!text) return;
+        if (text.includes('<br>')) {
+            el.innerHTML = text;
         } else {
-            moon.style.width = '80px';
-            moon.style.height = '80px';
-            moon.style.top = '10%';
-            moon.style.right = '15%';
+            el.textContent = text;
         }
-    }
+    });
+
+    try { localStorage.setItem('lang', lang); } catch (e) { /* 저장 불가 환경 무시 */ }
 }
 
-// 이벤트 리스너
-window.addEventListener('scroll', handleScroll);
-window.addEventListener('scroll', handleHeaderScroll);
-window.addEventListener('resize', adjustMoonSize);
-window.addEventListener('load', () => {
-    createStars();
-    handleScroll();
-    smoothScroll();
-    adjustMoonSize();
-});
+function toggleLang() {
+    applyLang(currentLang === 'ko' ? 'en' : 'ko');
+}
 
-// CTA 버튼 클릭 이벤트
-document.addEventListener('DOMContentLoaded', function() {
-    const ctaButton = document.querySelector('.cta-button');
-    if (ctaButton) {
-        ctaButton.addEventListener('click', function(e) {
-            // 버튼 클릭 효과
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1)';
-            }, 150);
-        });
-    }
+function initLang() {
+    const btn = document.getElementById('langBtn');
+    if (btn) btn.addEventListener('click', toggleLang);
+
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) { /* 무시 */ }
+    if (saved === 'en') applyLang('en');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    createStars();
+    initReveal();
+    initHeader();
+    initLang();
 });
