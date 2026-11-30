@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
     <header id="header">
@@ -33,6 +33,45 @@
     <section class="hero" id="home">
         <div class="stars" id="stars" aria-hidden="true">
             <div class="moon"></div>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="xMaxYMax slice">
+                <defs>
+                    <radialGradient id="windowGlow">
+                        <stop offset="0" stop-color="#f2d28b" stop-opacity="0.45"/>
+                        <stop offset="1" stop-color="#f2d28b" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <!-- 먼 언덕 -->
+                <path fill="#131729" d="M0 230 C 240 180, 480 175, 720 205 C 940 232, 1160 168, 1440 160 V320 H0 Z"/>
+                <!-- 나무 -->
+                <g fill="#1a1f37">
+                    <path d="M1046 236 L1066 182 L1086 236 Z"/>
+                    <path d="M1072 238 L1088 196 L1104 238 Z"/>
+                    <path d="M1322 236 L1340 190 L1358 236 Z"/>
+                </g>
+                <!-- 창문 불빛 번짐 -->
+                <circle cx="1155" cy="200" r="70" fill="url(#windowGlow)"/>
+                <!-- 제작소 -->
+                <g>
+                    <rect x="1200" y="134" width="14" height="30" fill="#1b2038"/>
+                    <path d="M1206 126 c -6 -10, 8 -14, 2 -26 c -5 -10, 8 -14, 4 -24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="1120" y="170" width="112" height="64" fill="#1b2038"/>
+                    <path d="M1108 174 L1176 126 L1244 174 Z" fill="#252b4c"/>
+                    <circle cx="1176" cy="155" r="6" fill="#f2d28b" opacity="0.85"/>
+                    <rect x="1138" y="186" width="30" height="24" rx="2" fill="#f2d28b"/>
+                    <path d="M1153 186 V210 M1138 198 H1168" stroke="#1b2038" stroke-width="2.5"/>
+                    <rect x="1186" y="196" width="24" height="38" rx="2" fill="#11152a"/>
+                    <circle cx="1205" cy="216" r="1.8" fill="#f2d28b" opacity="0.7"/>
+                </g>
+                <!-- 망원경 -->
+                <g stroke="#2a3155" stroke-width="3" stroke-linecap="round">
+                    <path d="M1286 236 L1296 206 M1306 236 L1296 206 M1296 236 L1296 206"/>
+                </g>
+                <rect x="1282" y="188" width="40" height="9" rx="3" fill="#2a3155" transform="rotate(-38 1296 200)"/>
+                <!-- 가까운 언덕 -->
+                <path fill="#0e1120" d="M0 290 C 280 252, 560 270, 840 262 C 990 258, 1060 234, 1180 232 C 1300 230, 1380 240, 1440 244 V320 H0 Z"/>
+            </svg>
         </div>
         <div class="hero-content">
             <p class="eyebrow">Windows Apps · Microsoft Store</p>
