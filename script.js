@@ -24,6 +24,38 @@ function createStars() {
     container.appendChild(fragment);
 }
 
+// 유성: 몇 초에 한 번씩 무작위 위치·각도로 떨어짐
+function initMeteors() {
+    const sky = document.getElementById('stars');
+    const hero = document.getElementById('home');
+    if (!sky || !hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    function launch() {
+        const meteor = document.createElement('div');
+        meteor.className = 'meteor';
+        meteor.style.left = rand(30, 100) + '%';
+        meteor.style.top = rand(0, 45) + '%';
+        meteor.style.setProperty('--angle', rand(-40, -20).toFixed(1) + 'deg');
+        meteor.style.setProperty('--dist', Math.round(rand(240, 420)) + 'px');
+        meteor.style.animationDuration = rand(0.9, 1.4).toFixed(2) + 's';
+        meteor.addEventListener('animationend', () => meteor.remove());
+        sky.appendChild(meteor);
+    }
+
+    function schedule(delay) {
+        setTimeout(() => {
+            // 탭이 숨겨졌거나 첫 화면을 지나 내려갔으면 쉬기
+            if (!document.hidden && window.scrollY < hero.offsetHeight) launch();
+            schedule(rand(4000, 10000));
+        }, delay);
+    }
+
+    schedule(rand(1500, 3500));
+}
+
 // 스크롤 등장 애니메이션
 function initReveal() {
     const elements = document.querySelectorAll('.fade-in');
@@ -99,6 +131,7 @@ function initLang() {
 
 document.addEventListener('DOMContentLoaded', () => {
     createStars();
+    initMeteors();
     initReveal();
     initHeader();
     initLang();
