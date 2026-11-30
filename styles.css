@@ -401,6 +401,90 @@ nav {
 .program-link:hover .program-cta { color: var(--accent); }
 .program-link:hover .program-cta .arrow { transform: translate(2px, -2px); }
 
+/* ---------- 웹 서비스 ---------- */
+.web-card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.web-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 10px 28px rgba(16, 20, 40, 0.07);
+    transform: translateY(-2px);
+}
+
+.web-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.web-visual {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background:
+        radial-gradient(300px 200px at 70% 0%, rgba(80, 96, 160, 0.35), transparent 70%),
+        #0a0c16;
+}
+
+.web-visual svg {
+    width: 150px;
+    height: 150px;
+}
+
+.web-visual .track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.web-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.8rem 2rem;
+}
+
+.web-body h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.web-body p {
+    max-width: 560px;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+}
+
+.web-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin-top: 1.1rem;
+}
+
+.web-tags li {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.web-card:hover .program-cta { color: var(--accent); }
+.web-card:hover .program-cta .arrow { transform: translate(2px, -2px); }
+
 /* ---------- 연락처 ---------- */
 .contact-info {
     display: grid;
@@ -520,6 +604,11 @@ footer a:hover { color: var(--text-muted); }
     }
     .feature-card:first-child { border-top: none; }
     .feature-num { margin-bottom: 0.75rem; }
+
+    .web-card { grid-template-columns: 1fr; }
+    .web-visual { padding: 1.25rem; }
+    .web-visual svg { width: 96px; height: 96px; }
+    .web-body { padding: 1.3rem 1.25rem; }
 
     .program-list { gap: 0.6rem; }
     .program-item {
