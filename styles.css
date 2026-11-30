@@ -349,8 +349,10 @@ nav {
 .program-item {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     width: 100%;
-    padding: 1.6rem;
+    padding: 1.8rem 1.6rem 1.6rem;
     background: var(--bg-raised);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -364,11 +366,11 @@ nav {
 }
 
 .program-icon {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
-    border-radius: 11px;
-    margin-bottom: 1.4rem;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
 }
 
 .program-item h3 {
@@ -615,6 +617,8 @@ footer a:hover { color: var(--text-muted); }
         display: grid;
         grid-template-columns: 44px 1fr;
         column-gap: 1rem;
+        align-items: start;
+        text-align: left;
         padding: 1.1rem 1.15rem;
     }
     .program-icon {
