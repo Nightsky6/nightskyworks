@@ -45,14 +45,20 @@ function initReveal() {
     elements.forEach(el => observer.observe(el));
 }
 
-// 헤더: 스크롤하면 배경 표시
+// 헤더: 스크롤하면 배경 표시, 첫 화면을 지나면 밝은 헤더로 전환
 function initHeader() {
     const header = document.getElementById('header');
+    const hero = document.getElementById('home');
     if (!header) return;
 
-    const update = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    const update = () => {
+        const pastHero = hero ? window.scrollY > hero.offsetHeight - header.offsetHeight : false;
+        header.classList.toggle('scrolled', window.scrollY > 24 && !pastHero);
+        header.classList.toggle('light', pastHero);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 }
 
 // 언어 전환 (선택한 언어는 다음 방문에도 유지)
