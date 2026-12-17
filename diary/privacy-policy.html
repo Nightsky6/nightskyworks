@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인정보 처리방침 - My Mini Diary</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: #1e1e2e;
+            background: #fffdf8;
+            word-break: keep-all;
+        }
+        header { margin-bottom: 40px; }
+        .app { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .app img { width: 44px; height: 44px; }
+        h1 { font-size: 2em; color: #26254a; }
+        .subtitle { color: #555; font-size: 1em; }
+        h2 {
+            color: #26254a;
+            margin: 36px 0 12px;
+            font-size: 1.2em;
+            border-bottom: 1px solid #ece7dc;
+            padding-bottom: 6px;
+        }
+        p { margin: 10px 0; }
+        ul { padding-left: 22px; margin: 10px 0; }
+        li { margin: 7px 0; }
+        code {
+            background: #f3efe6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: .92em;
+            word-break: break-all;
+        }
+        .highlight {
+            background: #fff6e3;
+            border-left: 4px solid #e39a3b;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .updated {
+            display: inline-block;
+            background: #ece7dc;
+            color: #374151;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 12px;
+        }
+        .lang-switch { text-align: right; margin-bottom: 24px; }
+        .lang-switch button {
+            border: 1px solid #d6cfbf;
+            background: white;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 0.9em;
+            font-family: inherit;
+        }
+        .lang-switch button.active { background: #26254a; color: white; border-color: #26254a; }
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
+        footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid #ece7dc;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+        footer a { color: #c47f22; text-decoration: none; margin: 0 8px; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <button id="koBtn" class="active" onclick="setLanguage('ko')">한국어</button>
+        <button id="enBtn" onclick="setLanguage('en')">English</button>
+    </div>
+
+    <!-- Korean -->
+    <div id="ko" class="lang-section active">
+        <header>
+            <div class="app"><img src="icon.png" alt=""><h1>개인정보 처리방침</h1></div>
+            <p class="subtitle">My Mini Diary</p>
+            <span class="updated">최종 업데이트: 2026년 12월 17일</span>
+        </header>
+
+        <div class="highlight">
+            <strong>요약:</strong> My Mini Diary는 인터넷에 연결하지 않으며, 개인정보를 수집하거나 외부로 전송하지 않습니다.
+            일기는 사용자가 고른 폴더에만 저장되고, 개발자를 포함한 누구에게도 전송되지 않습니다.
+            계정, 로그인, 광고, 사용 통계가 없습니다.
+        </div>
+
+        <section>
+            <h2>1. 일기 폴더에 저장하는 정보</h2>
+            <p>일기와 관련된 파일은 모두 사용자가 처음 실행할 때(또는 설정에서) 고른 <strong>일기 폴더</strong>에 저장됩니다.</p>
+            <ul>
+                <li><strong>일기:</strong> 날짜별 마크다운(<code>.md</code>) 파일</li>
+                <li><strong>사진:</strong> 일기에 넣은 사진의 사본 (연도 폴더 안의 <code>images</code> 폴더)</li>
+                <li><strong>충돌 사본:</strong> 여러 PC에서 같은 날의 일기를 동시에 고쳤을 때 글을 잃지 않도록 남기는 사본</li>
+                <li><strong>나만의 주제:</strong> 사용자가 적은 일기 주제 목록 (<code>ideas.txt</code>)</li>
+                <li><strong>잠금 키 파일:</strong> 비밀번호 잠금을 켠 경우에만 만들어지는 <code>vault.mmdkey</code> (아래 3항 참고)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. 이 PC에 저장하는 설정</h2>
+            <p>앱 설정은 Windows 사용자 계정의 앱 전용 폴더(<code>%LOCALAPPDATA%\MyMiniDiary</code>)에 저장됩니다.</p>
+            <ul>
+                <li>일기 폴더 위치, 창 위치와 크기, 테마, 글자 크기, 줄 간격, 화면 언어</li>
+                <li>단축키, 트레이·항상 위·전환 효과·반짝이 표시 같은 사용 환경 설정</li>
+                <li>최근 사용한 이모티콘</li>
+                <li>"이 PC에서 비밀번호 기억하기"를 켠 경우의 잠금 해제 정보 (아래 3항 참고)</li>
+                <li>사용자가 추가한 번역 파일</li>
+            </ul>
+            <p>Windows 시작 시 실행을 켜면 Windows의 시작 앱 목록에 등록됩니다. 이 설정은 앱이나 Windows 설정(작업 관리자의 시작 앱)에서 언제든 끌 수 있습니다.</p>
+        </section>
+
+        <section>
+            <h2>3. 비밀번호 잠금과 암호화</h2>
+            <ul>
+                <li>비밀번호 잠금은 선택 기능입니다. 켜면 일기마다 AES-256-GCM으로 암호화해 저장합니다.</li>
+                <li>비밀번호 자체는 어디에도 저장하지 않습니다. 비밀번호와 복구 코드로 만든 키로 감싼 암호화 키만 일기 폴더의 <code>vault.mmdkey</code>에 저장됩니다.</li>
+                <li>"이 PC에서 비밀번호 기억하기"를 켜면, 잠금 해제용 키를 Windows 데이터 보호(DPAPI)로 보호해 이 PC의 설정에 저장합니다. 같은 PC의 같은 Windows 사용자만 풀 수 있습니다.</li>
+                <li>개발자는 사용자의 비밀번호나 복구 코드를 알 수 없으며, 둘 다 잃어버리면 암호화된 일기를 되살릴 수 없습니다.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. 인터넷 연결과 클라우드 동기화</h2>
+            <p>
+                My Mini Diary는 인터넷에 연결하지 않습니다.
+                사용 통계, 오류 보고, 광고, 업데이트 확인 등을 위해 개발자의 서버나 제3자 서버와 통신하지 않습니다.
+                앱 업데이트는 Microsoft Store를 통해 제공됩니다.
+            </p>
+            <p>
+                사용자가 일기 폴더를 OneDrive, Google Drive, Dropbox 같은 동기화 폴더 안에 두면, 그 서비스의 프로그램이 파일을 동기화합니다.
+                이때 파일은 앱이 아니라 해당 서비스가 전송하며, 그 서비스의 개인정보 처리방침이 적용됩니다.
+                비밀번호 잠금을 켜면 동기화되는 일기 파일도 암호화된 상태로 올라갑니다.
+            </p>
+        </section>
+
+        <section>
+            <h2>5. 반짝이와 오늘의 주제</h2>
+            <p>반짝이가 건네는 일기 주제는 앱 안에 미리 담긴 목록과 사용자가 적은 나만의 주제에서 고릅니다. 일기 내용을 분석하거나, 인공지능이나 외부 서비스를 사용하지 않습니다.</p>
+        </section>
+
+        <section>
+            <h2>6. 수집하지 않는 정보</h2>
+            <p>My Mini Diary는 다음 정보를 수집하거나 전송하지 않습니다:</p>
+            <ul>
+                <li>일기 내용, 사진, 일기 주제</li>
+                <li>이름, 이메일 등 개인 식별 정보 (계정이 없습니다)</li>
+                <li>비밀번호와 복구 코드</li>
+                <li>사용 기록, 사용 통계, 기기 정보</li>
+                <li>위치 정보</li>
+            </ul>
+            <p>쿠키나 광고 식별자 같은 추적 기술도 사용하지 않습니다.</p>
+        </section>
+
+        <section>
+            <h2>7. 제3자 제공</h2>
+            <p>수집하는 개인정보가 없으므로 제3자에게 제공하는 정보도 없습니다.</p>
+        </section>
+
+        <section>
+            <h2>8. 정보 삭제</h2>
+            <ul>
+                <li><strong>일기:</strong> 일기 폴더는 사용자의 파일이므로, 앱을 지워도 남아 있습니다. 필요 없으면 탐색기에서 직접 지우면 됩니다.</li>
+                <li><strong>설정:</strong> 앱을 제거하면 이 PC에 저장된 설정과 잠금 해제 정보가 함께 지워집니다.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>9. 아동의 개인정보</h2>
+            <p>My Mini Diary는 어떤 사용자로부터도 정보를 수집하지 않으며, 아동의 정보도 마찬가지입니다.</p>
+        </section>
+
+        <section>
+            <h2>10. 방침의 변경</h2>
+            <p>이 방침이 바뀌면 이 페이지에 게시하고 위의 최종 업데이트 날짜를 고칩니다.</p>
+        </section>
+
+        <section>
+            <h2>11. 문의</h2>
+            <p>이 방침에 대한 문의는 아래로 보내 주세요.</p>
+            <p><strong>이메일:</strong> nightskyworks@gmail.com</p>
+        </section>
+    </div>
+
+    <!-- English -->
+    <div id="en" class="lang-section">
+        <header>
+            <div class="app"><img src="icon.png" alt=""><h1>Privacy Policy</h1></div>
+            <p class="subtitle">My Mini Diary</p>
+            <span class="updated">Last updated: December 17, 2026</span>
+        </header>
+
+        <div class="highlight">
+            <strong>Summary:</strong> My Mini Diary does not connect to the internet and does not collect or transmit any personal information.
+            Your diary is saved only in the folder you choose and is never sent to anyone, including the developer.
+            There are no accounts, sign-ins, ads, or analytics.
+        </div>
+
+        <section>
+            <h2>1. What is saved in your diary folder</h2>
+            <p>Everything related to your diary is saved in the <strong>diary folder</strong> you choose on first launch (or later in settings).</p>
+            <ul>
+                <li><strong>Entries:</strong> one Markdown (<code>.md</code>) file per day</li>
+                <li><strong>Photos:</strong> copies of photos you add to entries (in an <code>images</code> folder inside each year's folder)</li>
+                <li><strong>Conflict copies:</strong> kept when the same day is edited on two PCs at once, so nothing is lost</li>
+                <li><strong>Your topics:</strong> the list of writing topics you add (<code>ideas.txt</code>)</li>
+                <li><strong>Lock key file:</strong> <code>vault.mmdkey</code>, created only if you turn on the password lock (see section 3)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Settings saved on this PC</h2>
+            <p>App settings are saved in an app folder in your Windows user profile (<code>%LOCALAPPDATA%\MyMiniDiary</code>).</p>
+            <ul>
+                <li>Diary folder location, window position and size, theme, font size, line spacing, and display language</li>
+                <li>Shortcuts and preferences such as tray, always on top, animations, and showing Banjjak-i</li>
+                <li>Recently used emoji</li>
+                <li>Unlock information, only if you turn on "Remember password on this PC" (see section 3)</li>
+                <li>Translation files you add</li>
+            </ul>
+            <p>If you turn on "Start with Windows", the app is registered in Windows' startup apps. You can turn this off at any time in the app or in Windows (Startup apps in Task Manager or Settings).</p>
+        </section>
+
+        <section>
+            <h2>3. Password lock and encryption</h2>
+            <ul>
+                <li>The password lock is optional. When it is on, each entry is encrypted with AES-256-GCM.</li>
+                <li>Your password itself is never stored. Only the encryption key, wrapped with keys derived from your password and your recovery code, is saved in <code>vault.mmdkey</code> in your diary folder.</li>
+                <li>If you turn on "Remember password on this PC", the unlock key is protected with Windows Data Protection (DPAPI) and saved in this PC's settings. Only the same Windows user on the same PC can use it.</li>
+                <li>The developer cannot know your password or recovery code. If you lose both, encrypted entries cannot be recovered.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Internet connection and cloud sync</h2>
+            <p>
+                My Mini Diary does not connect to the internet.
+                It does not communicate with the developer's servers or any third-party servers for analytics, crash reports, ads, or update checks.
+                App updates are delivered through the Microsoft Store.
+            </p>
+            <p>
+                If you place your diary folder inside a synced folder such as OneDrive, Google Drive, or Dropbox, that service's own software syncs the files.
+                The files are then transferred by that service, not by this app, and that service's privacy policy applies.
+                With the password lock on, synced entry files are uploaded in encrypted form.
+            </p>
+        </section>
+
+        <section>
+            <h2>5. Banjjak-i and daily topics</h2>
+            <p>The writing topics Banjjak-i suggests come from lists built into the app and from topics you add yourself. The app does not analyze your entries and does not use AI or any outside service.</p>
+        </section>
+
+        <section>
+            <h2>6. Information we do not collect</h2>
+            <p>My Mini Diary does not collect or transmit:</p>
+            <ul>
+                <li>Your entries, photos, or topics</li>
+                <li>Personally identifying information such as your name or email (there are no accounts)</li>
+                <li>Your password or recovery code</li>
+                <li>Usage history, analytics, or device information</li>
+                <li>Location information</li>
+            </ul>
+            <p>It does not use cookies, advertising identifiers, or any other tracking technology.</p>
+        </section>
+
+        <section>
+            <h2>7. Sharing with third parties</h2>
+            <p>Because no personal information is collected, none is shared with third parties.</p>
+        </section>
+
+        <section>
+            <h2>8. Deleting your data</h2>
+            <ul>
+                <li><strong>Entries:</strong> your diary folder belongs to you and stays when the app is uninstalled. Delete it in File Explorer if you no longer need it.</li>
+                <li><strong>Settings:</strong> uninstalling the app removes the settings and unlock information saved on this PC.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>9. Children's privacy</h2>
+            <p>My Mini Diary does not collect information from any user, including children.</p>
+        </section>
+
+        <section>
+            <h2>10. Changes to this policy</h2>
+            <p>If this policy changes, the update will be posted on this page with a new "Last updated" date.</p>
+        </section>
+
+        <section>
+            <h2>11. Contact</h2>
+            <p>If you have questions about this policy, contact:</p>
+            <p><strong>Email:</strong> nightskyworks@gmail.com</p>
+        </section>
+    </div>
+
+    <footer>
+        <a href="index.html" id="homeLink">← My Mini Diary</a>
+        <a href="terms-of-service.html" id="otherLink">이용약관</a>
+        <a href="../index.html">Nightsky Works</a>
+        <p style="margin-top: 8px;">&copy; 2026 Nightsky Works. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            document.getElementById('ko').classList.toggle('active', lang === 'ko');
+            document.getElementById('en').classList.toggle('active', lang === 'en');
+            document.getElementById('koBtn').classList.toggle('active', lang === 'ko');
+            document.getElementById('enBtn').classList.toggle('active', lang === 'en');
+            document.documentElement.lang = lang;
+            document.title = lang === 'ko' ? '개인정보 처리방침 - My Mini Diary' : 'Privacy Policy - My Mini Diary';
+            document.getElementById('otherLink').href = 'terms-of-service.html' + (lang === 'en' ? '?lang=en' : '');
+            document.getElementById('otherLink').textContent = lang === 'ko' ? '이용약관' : 'Terms of Service';
+            document.getElementById('homeLink').href = 'index.html' + (lang === 'en' ? '?lang=en' : '');
+        }
+        const param = new URLSearchParams(location.search).get('lang');
+        if (param === 'en' || param === 'ko') setLanguage(param);
+        else if (!(navigator.language || 'ko').toLowerCase().startsWith('ko')) setLanguage('en');
+    </script>
+</body>
+</html>
